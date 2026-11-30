@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name – Developer & Designer</title>
+<meta name="description" content="Portfolio of Your Name, developer and web designer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1f2ec; --surface:#e6e8df; --ink:#16231f; --muted:#5d6b64; --line:#cfd3c8; --accent:#2f4bff;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --body:'Figtree',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#101815;--surface:#17221e;--ink:#eef0e8;--muted:#98a69e;--line:#2a3832;--accent:#8ea0ff}
+}
+:root[data-theme="dark"]{--bg:#101815;--surface:#17221e;--ink:#eef0e8;--muted:#98a69e;--line:#2a3832;--accent:#8ea0ff}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:600 1.1rem var(--display);text-decoration:none}
+nav{display:flex;align-items:center;gap:26px;font-size:.95rem}
+nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+nav a:hover{color:var(--ink)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:1rem}
+#theme:hover{border-color:var(--ink)}
+
+/* hero */
+.hero{padding:clamp(72px,14vw,150px) 0 clamp(56px,9vw,100px)}
+.hero h1{font:800 clamp(2.8rem,9.5vw,6.5rem)/.98 var(--display);letter-spacing:-.035em;max-width:11ch;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero p{margin-top:28px;max-width:46ch;font-size:1.2rem;color:var(--muted);animation:rise .9s .15s cubic-bezier(.2,.7,.2,1) both}
+.btns{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap;animation:rise .9s .3s cubic-bezier(.2,.7,.2,1) both}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);transition:background .2s,color .2s}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* sections */
+section{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--line)}
+h2{font:600 clamp(1.7rem,4vw,2.3rem)/1.1 var(--display);letter-spacing:-.02em;margin-bottom:36px}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:start}
+.photo{aspect-ratio:4/5;background:var(--surface);border-radius:14px;display:grid;place-items:center;color:var(--muted);font-size:.9rem;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.about p+p{margin-top:1em}
+.about p{max-width:60ch}
+.skills{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.skills li{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:.92rem;color:var(--muted)}
+
+/* work */
+.projects{list-style:none;border-top:1px solid var(--line)}
+.project a{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s,background .25s}
+.project a:hover{padding-left:16px;padding-right:16px;background:var(--surface)}
+.project h3{font:600 1.45rem/1.2 var(--display);letter-spacing:-.01em}
+.project p{color:var(--muted);grid-column:1}
+.project .meta{grid-row:1;grid-column:2;color:var(--muted);font-size:.92rem;align-self:center;text-align:right}
+
+/* experience */
+.timeline{list-style:none;border-left:1px solid var(--line);margin-left:5px}
+.timeline>li{position:relative;display:grid;grid-template-columns:150px 1fr;gap:6px 24px;padding:0 0 44px 32px}
+.timeline>li:last-child{padding-bottom:0}
+.timeline>li::before{content:"";position:absolute;left:-5.5px;top:9px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--muted)}
+.timeline>li:first-child::before{background:var(--accent);border-color:var(--accent)}
+.when{color:var(--muted);font-size:.92rem;padding-top:4px}
+.role h3{font:600 1.35rem/1.25 var(--display);letter-spacing:-.01em}
+.role .org{color:var(--muted);margin-bottom:12px}
+.role ul{padding-left:1.1em;max-width:62ch}
+.role ul li{margin-top:6px}
+.role ul li::marker{color:var(--muted)}
+.edu{margin-top:64px}
+.edu h3{font:600 1.35rem var(--display);margin-bottom:20px}
+.edu-list{list-style:none;border-top:1px solid var(--line)}
+.edu-list li{display:grid;grid-template-columns:150px 1fr;gap:6px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.edu-list span{color:var(--muted);font-size:.92rem}
+.edu-list strong{font-weight:600}
+@media (max-width:720px){
+  .timeline>li,.edu-list li{grid-template-columns:1fr}
+}
+
+/* contact */
+.contact p{max-width:44ch;color:var(--muted);margin-bottom:20px}
+.mail{display:inline-block;font:800 clamp(1.5rem,5.5vw,3.2rem)/1.1 var(--display);letter-spacing:-.025em;text-decoration:none;border-bottom:3px solid var(--accent);padding-bottom:4px;word-break:break-all;transition:color .2s}
+.mail:hover{color:var(--accent)}
+.socials{margin-top:36px;display:flex;gap:24px;flex-wrap:wrap}
+.socials a{color:var(--muted);text-decoration:none;transition:color .2s}
+.socials a:hover{color:var(--ink)}
+
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+
+@media (max-width:720px){
+  .about{grid-template-columns:1fr;gap:32px}
+  .photo{max-width:320px}
+  nav{gap:16px}
+  .project a{grid-template-columns:1fr}
+  .project .meta{grid-row:auto;grid-column:1;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Your Name</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+      <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <h1>I build things for the web.</h1>
+      <p>A short line about what you do and who you do it for. Keep it to one or two sentences.</p>
+      <div class="btns">
+        <a class="btn solid" href="cv.pdf" download>Download CV</a>
+        <a class="btn ghost" href="#experience">See experience</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="photo">
+        <!-- Replace with: <img src="photo.jpg" alt="Your Name"> -->
+        Your photo
+      </div>
+      <div>
+        <h2>About</h2>
+        <p>Your story goes here. Where you're from, what you care about, how you work.</p>
+        <p>A second paragraph if you need it.</p>
+        <ul class="skills" aria-label="Skills">
+          <li>HTML &amp; CSS</li>
+          <li>JavaScript</li>
+          <li>React</li>
+          <li>UI design</li>
+          <li>Add yours</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li>
+          <div class="when">2024 – Present</div>
+          <div class="role">
+            <h3>Job title</h3>
+            <p class="org">Company name, Maseru</p>
+            <ul>
+              <li>What you owned or built, with a result if you have one.</li>
+              <li>A second achievement or responsibility.</li>
+              <li>Tools and technologies used.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="when">2021 – 2024</div>
+          <div class="role">
+            <h3>Previous job title</h3>
+            <p class="org">Company name, Location</p>
+            <ul>
+              <li>What you owned or built, with a result if you have one.</li>
+              <li>A second achievement or responsibility.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+
+      <div class="edu">
+        <h3>Education &amp; certifications</h3>
+        <ul class="edu-list">
+          <li><span>2017 – 2021</span><div><strong>Degree or diploma</strong><br>Institution name</div></li>
+          <li><span>2023</span><div><strong>Certification</strong><br>Issuing body</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <ul class="projects">
+        <li class="project">
+          <a href="#">
+            <h3>Project one</h3>
+            <span class="meta">Web app, 2026</span>
+            <p>One line on what it is and what you did.</p>
+          </a>
+        </li>
+        <li class="project">
+          <a href="#">
+            <h3>Project two</h3>
+            <span class="meta">Website, 2026</span>
+            <p>One line on what it is and what you did.</p>
+          </a>
+        </li>
+        <li class="project">
+          <a href="#">
+            <h3>Project three</h3>
+            <span class="meta">Platform, 2025</span>
+            <p>One line on what it is and what you did.</p>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Let's work together</h2>
+      <p>Tell me about your project and I'll get back to you.</p>
+      <a class="mail" href="mailto:you@example.com">you@example.com</a>
+      <div class="socials">
+        <a href="https://github.com/yourname">GitHub</a>
+        <a href="https://linkedin.com/in/yourname">LinkedIn</a>
+        <a href="https://x.com/yourname">X</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr"></span> Your Name</div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var root = document.documentElement, btn = document.getElementById('theme');
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch(e){}
+  btn.addEventListener('click', function(){
+    var dark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+</script>
+</body>
+</html>
